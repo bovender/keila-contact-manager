@@ -13,6 +13,13 @@
       "description": "Workflow files are protected on every branch, so Renovate couldn't push action updates anyway; the actions are pinned to commit SHAs and updated by hand.",
       "matchManagers": ["github-actions"],
       "enabled": false
+    },
+    {
+      "description": "Minor and patch updates come together in one PR a week (Monday night), so they can be reviewed in one go; majors keep their own PRs. Security updates (osvVulnerabilityAlerts) don't wait for the schedule.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major",
+      "schedule": ["* 0-3 * * 1"]
     }
   ]
 }
